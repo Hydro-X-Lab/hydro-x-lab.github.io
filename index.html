@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hydro-X Lab | Hydrology and AI at UMass Boston</title>
+<meta name="description" content="Hydro-X Lab at UMass Boston studies how AI and hydrological models can forecast river flow and water quality, especially where observations are sparse.">
+<meta name="theme-color" content="#073748">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" as="font" type="font/ttf" href="DMSans_700Bold.ttf" crossorigin>
+<link rel="preload" as="image" href="cover.webp">
+<link rel="stylesheet" href="style.css">
+<script defer src="lab.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+<div class="wrap bar">
+<a href="#home" class="brand" aria-label="Hydro-X Lab home">
+<span class="brand-globe"><img src="hydro-x-lab.webp" alt="" width="1254" height="1254"></span>
+<span class="brand-name"><img src="hydro-x-lab.webp" alt="Hydro-X Lab" width="1254" height="1254"></span></a>
+<button class="menu" type="button" aria-expanded="false" aria-controls="links" aria-label="Open navigation"><span></span><span></span><span></span></button>
+<nav id="links" aria-label="Main">
+<a href="#home" aria-current="location">Home</a>
+<a href="#research">Research</a>
+<a href="#people">People</a>
+<a href="#publications">Publications</a>
+<a href="#news">News</a>
+<a class="join" href="#join">Join Us</a>
+</nav>
+</div>
+</header>
+<main id="main">
+<section class="hero" id="home" aria-label="Lab highlights" aria-roledescription="carousel">
+<div class="slides" aria-live="polite">
+<div class="slide current" role="group" aria-label="1 of 3">
+<video class="scene film" aria-hidden="true" muted loop playsinline preload="none" poster="cover.webp"
+  data-src="cover.mp4" data-mobile="cover-mobile.mp4" disablepictureinpicture></video>
+<div class="wrap intro">
+<div class="eyebrow">University of Massachusetts Boston</div>
+<h1>Hydro-X Lab</h1>
+<p class="tagline"><strong>Exploring the interconnected water systems of our planet beyond disciplinary boundaries.</strong></p>
+<div class="actions"><a class="button" href="#research">Explore Research</a><a href="#people" class="button outline">Our People</a></div>
+</div></div>
+<div class="slide" role="group" aria-label="2 of 3" inert aria-hidden="true">
+<img src="alpine.webp" alt="" class="scene">
+<div class="wrap intro">
+<div class="eyebrow">Featured research</div>
+<h2>HydroFM</h2>
+<p>Can river simulations help AI forecast streamflow in watersheds it has never seen? We tested this idea in 1,788 basins.</p>
+<div class="actions"><a class="button" href="https://arxiv.org/abs/2612.00328">Read the Preprint</a></div>
+</div></div>
+<div class="slide" role="group" aria-label="3 of 3" inert aria-hidden="true">
+<img src="lake.webp" alt="" class="scene">
+<div class="wrap intro">
+<div class="eyebrow">Featured research</div>
+<h2>Water Quality</h2>
+<p>Water samples can be months apart. We study how measurements of one pollutant can help fill gaps in the record of another.</p>
+<div class="actions"><a class="button" href="https://openreview.net/pdf?id=g89MQB5jqh">Read the Paper</a></div>
+</div></div>
+</div>
+<div class="wrap controls">
+<button type="button" class="motion" aria-label="Play background video" hidden>
+<svg viewBox="0 0 24 24" aria-hidden="true"><path class="play" d="M7 4L20 12 7 20Z"/><path class="pause" d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>
+</button>
+<div class="dots" role="group" aria-label="Choose a highlight">
+<button aria-label="Lab introduction" aria-pressed="true"></button><button aria-label="HydroFM" aria-pressed="false"></button><button aria-label="Water quality" aria-pressed="false"></button>
+</div>
+<button class="step" aria-label="Previous highlight"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+<button class="step" aria-label="Next highlight"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+</div>
+</section>
+
+<section id="research" class="wrap block">
+<h2>Our Research</h2>
+<div class="areas">
+<article>
+<button class="topic" aria-haspopup="dialog" data-study="flow"><span class="crop"><img src="alpine.webp" alt=""></span><span class="line">Streamflow Forecasting<span class="plus" aria-hidden="true"></span></span></button>
+<p>We train AI models on river gauge records and watershed simulations to predict how rivers respond to rain and snowmelt.</p>
+<template id="flow">
+<h3>Can a model learn from simulated rivers?</h3>
+<p>A model trained on small, forested streams may struggle with a large river managed by dams. HydroFM combines observations from 590 basins with simulations of 56,011 watersheds to expose the model to a wider range of conditions.</p>
+<p>We tested predictions up to 14 days ahead using observed weather inputs. Simulations helped most in basins outside the training set. The prediction intervals were still too narrow, so we are studying how to express that uncertainty more reliably.</p>
+<a class="textlink" href="https://arxiv.org/abs/2612.00328">Read the HydroFM preprint</a>
+</template>
+</article>
+<article>
+<button class="topic" aria-haspopup="dialog" data-study="quality"><span class="crop"><img src="lake.webp" alt=""></span><span class="line">Water Quality<span class="plus" aria-hidden="true"></span></span></button>
+<p>We test whether data from well-monitored rivers can improve predictions of nutrient levels at sites with few water samples.</p>
+<template id="quality">
+<h3>What can we learn between samples?</h3>
+<p>A monitoring station may measure temperature every hour but collect nutrient samples only a few times a year. Our models use relationships among water quality measurements to estimate values that are missing.</p>
+<p>In separate forecasting experiments, we vary the number of samples available at each site. This tells us how much local sampling still matters when a model can learn from other rivers.</p>
+<a class="textlink" href="https://openreview.net/pdf?id=g89MQB5jqh">Read the sparse data study</a>
+</template>
+</article>
+<article>
+<button class="topic" aria-haspopup="dialog" data-study="trust"><span class="crop"><img src="basin.webp" alt=""></span><span class="line">Trustworthy AI<span class="plus" aria-hidden="true"></span></span></button>
+<p>We test where forecasts break down, how land use affects accuracy, and whether models give a realistic range of possible outcomes.</p>
+<template id="trust">
+<h3>Where can we trust a forecast?</h3>
+<p>A high average score can hide poor predictions in particular watersheds. We compare errors across sites and water quality indicators, then check how those errors change when monitoring records are incomplete.</p>
+<p>We also test whether models agree on which factors drive a prediction. When two accurate models point to different causes, we need more evidence before drawing a scientific conclusion.</p>
+<a class="textlink" href="https://doi.org/10.1016/j.ynexs.2025.100104">Read the benchmark study</a>
+</template>
+</article>
+</div>
+</section>
+<dialog aria-labelledby="study-title">
+<button class="close" aria-label="Close research details"><span class="plus" aria-hidden="true"></span></button>
+<img alt="" class="study-img">
+<div class="dialog-body"><div id="study-title" class="eyebrow"></div><div class="study-text"></div></div>
+</dialog>
+<section id="people" class="fog">
+<div class="wrap block">
+<h2>People</h2>
+<div class="columns faculty">
+<img class="portrait" src="xiaofeng-liu.jpg" width="900" height="900" loading="lazy" decoding="async" alt="Dr. Xiaofeng Liu, principal investigator of Hydro-X Lab">
+<div>
+<div class="eyebrow">Principal Investigator</div>
+<h3>Dr. Xiaofeng Liu</h3>
+<p class="position">Assistant Professor, School for the Environment, UMass Boston</p>
+<p>Xiaofeng leads Hydro-X Lab. Her research brings together hydrological models, satellite observations, and machine learning to study how water moves through landscapes and how its quality changes along the way.</p>
+<p>She earned her PhD in Water Resources Engineering at Georgia Tech and was a Schmidt AI in Science Postdoctoral Fellow at the University of Michigan.</p>
+<div class="links"><a class="textlink" href="https://www.umb.edu/directory/xiaofengliu/">Faculty profile</a><a class="textlink" href="https://scholar.google.com/citations?user=_ERGbmIAAAAJ&amp;hl=en">Google Scholar</a><a class="textlink" href="mailto:xiaofeng.liu@umb.edu">Email</a></div>
+</div>
+</div>
+<article class="columns student" id="mashiat-jamal">
+<img class="portrait" src="mashiat-jamal.webp" width="1295" height="1214" loading="lazy" decoding="async" alt="Mashiat Jamal, PhD student at Hydro-X Lab">
+<div>
+<div class="eyebrow">PhD Student</div>
+<h3>Mashiat Jamal</h3>
+</div>
+</article>
+</div>
+</section>
+<section id="publications" class="wrap block">
+<div class="section-top"><h2>Selected Publications</h2><a class="textlink" href="https://scholar.google.com/citations?user=_ERGbmIAAAAJ&amp;hl=en">All publications on Google Scholar</a></div>
+<article class="paper">
+<div><strong>2026</strong>arXiv preprint</div>
+<div><h3><a href="https://arxiv.org/abs/2612.00328">HydroFM: Toward a Hydrological Foundation Model through Process-Informed Adaptation</a></h3>
+<p>Yutong Bi, Xiaofeng Liu, Yuan Yang, Carson Dudley, Reiden Magdaleno, William S. Currie, and Samet Oymak</p></div>
+<a class="read" href="https://arxiv.org/abs/2612.00328" aria-label="View HydroFM preprint">Preprint</a>
+</article>
+<article class="paper">
+<div><strong>2025</strong>Nexus</div>
+<div><h3><a href="https://doi.org/10.1016/j.ynexs.2025.100104">Identifying trustworthiness challenges in deep learning models for continental-scale water quality prediction</a></h3>
+<p>Xiaobo Xia, Xiaofeng Liu, Jiale Liu, Kuai Fang, Lu Lu, Samet Oymak, William S. Currie, and Tongliang Liu</p></div>
+<a class="read" href="https://doi.org/10.1016/j.ynexs.2025.100104" aria-label="View Nexus article">Article</a>
+</article>
+<article class="paper">
+<div><strong>2025</strong>ICML Workshop</div>
+<div><h3><a href="https://openreview.net/pdf?id=g89MQB5jqh">Self-Imputation and Cross-Variable Learning Improve Water Quality Prediction with Sparse Data</a></h3>
+<p>Xiaofeng Liu, Xiaobo Xia, Xuechen Zhang, Mohna Chakraborty, Xiyuan Chang, Kuai Fang, William S. Currie, and Samet Oymak</p></div>
+<a class="read" href="https://openreview.net/pdf?id=g89MQB5jqh" aria-label="Read ICML workshop paper PDF">PDF</a>
+</article>
+<article class="paper">
+<div><strong>2024</strong>Water Research</div>
+<div><h3><a href="https://doi.org/10.1016/j.watres.2024.121964">Pathways linking watershed development and riparian quality to stream water quality and fish communities: Insights from 233 subbasins of the Great Lakes region</a></h3>
+<p>Yuhan Zhou, Xiaofeng Liu, Gang Zhao, Chen Zuo, Karen Alofs, and Runzi Wang</p></div>
+<a class="read" href="https://doi.org/10.1016/j.watres.2024.121964" aria-label="View Water Research article">Article</a>
+</article>
+</section>
+<section class="fog" id="news"><div class="wrap block columns">
+<h2>Lab News</h2>
+<div class="stories">
+<article><time datetime="2026-11-30">November 30, 2026</time>
+<h3><a href="https://arxiv.org/abs/2612.00328">HydroFM preprint now on arXiv</a></h3>
+<p>Our new study tests how well a foundation model forecasts streamflow in 1,788 basins it never encountered during training.</p></article>
+<article><time datetime="2026-09">September 2026</time>
+<h3><a href="https://www.umb.edu/directory/xiaofengliu/">Xiaofeng Liu joins UMass Boston</a></h3>
+<p>Dr. Liu joined the School for the Environment as an assistant professor to lead research on AI, hydrology, and water quality.</p></article>
+</div>
+</div></section>
+<section id="join"><div class="wrap block columns">
+<div><h2>Join Us</h2><p class="dept">Hydro-X Lab<br>Boston, Massachusetts</p></div>
+<div>
+<h3>Interested in working with us?</h3>
+<p>Prospective students can email Dr. Liu with a brief introduction and a research question they would like to explore.</p>
+<a class="button" href="mailto:xiaofeng.liu@umb.edu">xiaofeng.liu@umb.edu</a>
+</div></div></section>
+</main>
+<footer><div class="wrap"><a class="brand" href="#home"><img src="hydro-x-lab.webp" width="132" height="132" alt="Hydro-X Lab"></a><a href="https://www.umb.edu/environment/">School for the Environment · UMass Boston</a><a href="video-credits.html">Video credits</a><a href="#home">Back to top</a></div>
+<div class="wrap copyright">
+<p>© <span id="copyright-year">2026</span> Hydro-X Lab. All rights reserved.</p>
+<p>University of Massachusetts Boston</p>
+</div>
+</footer>
+</body>
+</html>
