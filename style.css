@@ -97,7 +97,7 @@ body:has(dialog[open]){overflow:hidden}
 .dialog-body{padding:clamp(23px,4vw,40px)}
 .study-text h3{margin:13px 0 15px;font-size:1.9rem}
 .study-text p{font-size:1.025rem;margin-bottom:1em}
-#publications,#news .block,#photos,#join .block,footer .wrap:first-child{border-top:1px solid var(--rule)}
+#publications,#teaching,#news .block,#photos,#join .block,footer .wrap:first-child{border-top:1px solid var(--rule)}
 #publications{padding-bottom:0}
 .columns{display:grid;grid-template-columns:32% minmax(0,1fr);gap:6%}
 .columns>div:last-child{max-width:735px}
