@@ -2,7 +2,7 @@
 @font-face{font-family:DM;src:url(DMSans_700Bold.ttf) format('truetype');font-weight:700;font-display:swap}
 :root{--ink:#111111;--text:#333333;--link:#24496b;--muted:#555;--rule:#dedede;--head:84px}
 *{box-sizing:border-box}
-html{scroll-padding-top:var(--head);scroll-behavior:smooth}
+html{scroll-padding-top:var(--head)}
 body{margin:0;background:white;color:var(--ink);font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
 h1,h2,h3,p{margin:0}
 h2{font-size:clamp(2rem,2.7vw,2.65rem);letter-spacing:-.025em;line-height:1.18}
@@ -220,7 +220,6 @@ nav a{white-space:nowrap}
 .gallery{gap:12px}
 }
 @media(prefers-reduced-motion:reduce){
-html{scroll-behavior:auto}
 *,*:before,*:after{transition:none!important}
 }
 
