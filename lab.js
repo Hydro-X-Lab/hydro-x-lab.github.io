@@ -97,7 +97,7 @@ function selectSlide(index) {
   syncVideo();
 }
 dots.forEach((dot,i) => dot.addEventListener('click',()=>selectSlide(i)));
-document.querySelectorAll('.step').forEach((button,i) => button.addEventListener('click', ()=>selectSlide(current+(i ? 1 : -1))));
+document.querySelectorAll('.controls .step').forEach((button,i) => button.addEventListener('click', ()=>selectSlide(current+(i ? 1 : -1))));
 document.querySelector('.controls').addEventListener('keydown', e => {
   if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
     selectSlide(current + (e.key === 'ArrowLeft' ? -1 : 1));
@@ -115,7 +115,7 @@ hero.addEventListener('touchend', e => {
   start=null;
 }, {passive:true});
 document.querySelectorAll('a[href="#home"]').forEach(link=>link.addEventListener('click',()=>selectSlide(0)));
-const dialog=document.querySelector('dialog');
+const dialog=document.querySelector('dialog[aria-labelledby="study-title"]');
 document.querySelectorAll('.topic').forEach(button => button.addEventListener('click', () => {
   dialog.querySelector('.study-img').src=button.querySelector('img').src;
   dialog.querySelector('#study-title').textContent=button.textContent.trim();
@@ -128,4 +128,35 @@ dialog.addEventListener('click',e=>{
   if(e.target!==dialog) return;
   const box=dialog.getBoundingClientRect();
   if(e.clientX<box.left||e.clientX>box.right||e.clientY<box.top||e.clientY>box.bottom) dialog.close();
+});
+
+const gallery = [...document.querySelectorAll('.gallery a')];
+const viewer = document.getElementById('photo-viewer');
+const fullPhoto = viewer.querySelector('img');
+let photoIndex = 0;
+function showPhoto(index) {
+  photoIndex = (index + gallery.length) % gallery.length;
+  const link = gallery[photoIndex];
+  fullPhoto.alt = link.querySelector('img').alt;
+  fullPhoto.src = link.href;
+  viewer.querySelector('[aria-live]').textContent = (photoIndex + 1) + ' / ' + gallery.length;
+}
+gallery.forEach((link, index) => link.addEventListener('click', event => {
+  if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+  event.preventDefault();
+  showPhoto(index);
+  viewer.showModal();
+}));
+viewer.querySelector('.close').addEventListener('click', () => viewer.close());
+viewer.querySelectorAll('.step').forEach((button, i) => {
+  button.addEventListener('click', () => showPhoto(photoIndex + (i ? 1 : -1)));
+});
+viewer.addEventListener('keydown', event => {
+  if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
+    event.preventDefault();
+    showPhoto(photoIndex + (event.key === 'ArrowRight' ? 1 : -1));
+  }
+});
+viewer.addEventListener('click', event => {
+  if (event.target === viewer) viewer.close();
 });

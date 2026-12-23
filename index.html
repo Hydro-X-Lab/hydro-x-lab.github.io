@@ -9,8 +9,8 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" as="font" type="font/ttf" href="DMSans_700Bold.ttf" crossorigin>
 <link rel="preload" as="image" href="cover.webp">
-<link rel="stylesheet" href="style.css">
-<script defer src="lab.js"></script>
+<link rel="stylesheet" href="style.css?v=photos1">
+<script defer src="lab.js?v=photos1"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -26,6 +26,7 @@
 <a href="#people">People</a>
 <a href="#publications">Publications</a>
 <a href="#news">News</a>
+<a href="#photos">Photos</a>
 <a class="join" href="#join">Join Us</a>
 </nav>
 </div>
@@ -171,6 +172,23 @@
 <p>Dr. Liu joined the School for the Environment as an assistant professor to lead research on AI, hydrology, and water quality.</p></article>
 </div>
 </div></section>
+<section id="photos" class="wrap block" aria-labelledby="photos-title">
+<h2 id="photos-title">Photos</h2>
+<div class="gallery">
+<a href="alpine.webp" aria-haspopup="dialog"><img src="alpine.webp" loading="lazy" alt="A turquoise river below snowcapped peaks in a mountain valley"></a>
+<a href="basin.webp" aria-haspopup="dialog"><img src="basin.webp" loading="lazy" alt="A winding river bordered by trees and farmland, seen from above"></a>
+<a href="lake.webp" aria-haspopup="dialog"><img src="lake.webp" loading="lazy" alt="Green swirls on the surface of deep blue water"></a>
+</div>
+<dialog id="photo-viewer" aria-label="Photo viewer">
+<button type="button" class="close" aria-label="Close photo" autofocus><span class="plus" aria-hidden="true"></span></button>
+<img alt="">
+<div class="photo-tools">
+<button type="button" class="step" aria-label="Previous photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+<span aria-live="polite"></span>
+<button type="button" class="step" aria-label="Next photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+</div>
+</dialog>
+</section>
 <section id="join"><div class="wrap block columns">
 <div><h2>Join Us</h2><p class="dept">Hydro-X Lab<br>Boston, Massachusetts</p></div>
 <div>
