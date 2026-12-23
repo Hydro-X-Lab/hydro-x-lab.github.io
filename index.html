@@ -9,7 +9,7 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" as="font" type="font/ttf" href="DMSans_700Bold.ttf" crossorigin>
 <link rel="preload" as="image" href="cover.webp">
-<link rel="stylesheet" href="style.css?v=photos1">
+<link rel="stylesheet" href="style.css?v=agu2">
 <script defer src="lab.js?v=photos1"></script>
 </head>
 <body>
@@ -22,7 +22,7 @@
 <button class="menu" type="button" aria-expanded="false" aria-controls="links" aria-label="Open navigation"><span></span><span></span><span></span></button>
 <nav id="links" aria-label="Main">
 <a href="#home" aria-current="location">Home</a>
-<a href="#research">Research</a>
+<!-- <a href="#research">Research</a> -->
 <a href="#people">People</a>
 <a href="#publications">Publications</a>
 <a href="#news">News</a>
@@ -41,7 +41,7 @@
 <div class="eyebrow">University of Massachusetts Boston</div>
 <h1>Hydro-X Lab</h1>
 <p class="tagline"><strong>Exploring the interconnected water systems of our planet beyond disciplinary boundaries.</strong></p>
-<div class="actions"><a class="button" href="#research">Explore Research</a><a href="#people" class="button outline">Our People</a></div>
+<div class="actions"><!-- <a class="button" href="#research">Explore Research</a> --><a href="#people" class="button outline">Our People</a></div>
 </div></div>
 <div class="slide" role="group" aria-label="2 of 3" inert aria-hidden="true">
 <img src="alpine.webp" alt="" class="scene">
@@ -72,7 +72,7 @@
 </div>
 </section>
 
-<section id="research" class="wrap block">
+<section id="research" class="wrap block" hidden>
 <h2>Our Research</h2>
 <div class="areas">
 <article>
@@ -175,9 +175,8 @@
 <section id="photos" class="wrap block" aria-labelledby="photos-title">
 <h2 id="photos-title">Photos</h2>
 <div class="gallery">
-<a href="alpine.webp" aria-haspopup="dialog"><img src="alpine.webp" loading="lazy" alt="A turquoise river below snowcapped peaks in a mountain valley"></a>
-<a href="basin.webp" aria-haspopup="dialog"><img src="basin.webp" loading="lazy" alt="A winding river bordered by trees and farmland, seen from above"></a>
-<a href="lake.webp" aria-haspopup="dialog"><img src="lake.webp" loading="lazy" alt="Green swirls on the surface of deep blue water"></a>
+<a href="photos/agu-portrait.jpg" aria-haspopup="dialog"><img src="photos/agu-portrait.jpg" width="1152" height="1536" loading="lazy" alt="Two attendees in front of a purple AGU Annual Meeting banner"></a>
+<a href="photos/agu-lobby.jpg" aria-haspopup="dialog"><img src="photos/agu-lobby.jpg" width="1536" height="1152" loading="lazy" alt="Two attendees posing by the large AGU letters in the conference lobby"></a>
 </div>
 <dialog id="photo-viewer" aria-label="Photo viewer">
 <button type="button" class="close" aria-label="Close photo" autofocus><span class="plus" aria-hidden="true"></span></button>
