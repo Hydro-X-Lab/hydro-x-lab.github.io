@@ -10,7 +10,7 @@
 <link rel="preload" as="font" type="font/ttf" href="DMSans_700Bold.ttf" crossorigin>
 <link rel="preload" as="image" href="cover.webp">
 <link rel="stylesheet" href="style.css?v=classic2">
-<script defer src="lab.js?v=photos1"></script>
+<script defer src="lab.js?v=cover1"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -32,9 +32,9 @@
 </div>
 </header>
 <main id="main">
-<section class="hero" id="home" aria-label="Lab highlights" aria-roledescription="carousel">
-<div class="slides" aria-live="polite">
-<div class="slide current" role="group" aria-label="1 of 3">
+<section class="hero" id="home" aria-label="Hydro-X Lab">
+<div class="slides">
+<div class="slide current">
 <video class="scene film" aria-hidden="true" muted loop playsinline preload="none" poster="cover.webp"
   data-src="cover.mp4" data-mobile="cover-mobile.mp4" disablepictureinpicture></video>
 <div class="wrap intro">
@@ -43,6 +43,7 @@
 <p class="tagline"><strong>Exploring the interconnected water systems of our planet beyond disciplinary boundaries.</strong></p>
 <div class="actions"><!-- <a class="button" href="#research">Explore Research</a> --><a href="#people" class="button outline">Our People</a></div>
 </div></div>
+<template id="featured-research-slides">
 <div class="slide" role="group" aria-label="2 of 3" inert aria-hidden="true">
 <img src="alpine.webp" alt="" class="scene">
 <div class="wrap intro">
@@ -59,16 +60,19 @@
 <p>Water samples can be months apart. We study how measurements of one pollutant can help fill gaps in the record of another.</p>
 <div class="actions"><a class="button" href="https://openreview.net/pdf?id=g89MQB5jqh">Read the Paper</a></div>
 </div></div>
+</template>
 </div>
 <div class="wrap controls">
 <button type="button" class="motion" aria-label="Play background video" hidden>
 <svg viewBox="0 0 24 24" aria-hidden="true"><path class="play" d="M7 4L20 12 7 20Z"/><path class="pause" d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>
 </button>
+<template id="featured-research-controls">
 <div class="dots" role="group" aria-label="Choose a highlight">
 <button aria-label="Lab introduction" aria-pressed="true"></button><button aria-label="HydroFM" aria-pressed="false"></button><button aria-label="Water quality" aria-pressed="false"></button>
 </div>
 <button class="step" aria-label="Previous highlight"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
 <button class="step" aria-label="Next highlight"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+</template>
 </div>
 </section>
 

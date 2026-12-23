@@ -86,35 +86,37 @@ if ('IntersectionObserver' in window) {
   }).observe(film);
 }
 syncVideo();
-function selectSlide(index) {
-  current = (index + slides.length) % slides.length;
-  slides.forEach((slide,i) => {
-    slide.classList.toggle('current',i === current);
-    slide.inert = i !== current;
-    slide.setAttribute('aria-hidden',String(slide.inert));
-    dots[i].setAttribute('aria-pressed',String(i === current));
-  });
-  syncVideo();
-}
-dots.forEach((dot,i) => dot.addEventListener('click',()=>selectSlide(i)));
-document.querySelectorAll('.controls .step').forEach((button,i) => button.addEventListener('click', ()=>selectSlide(current+(i ? 1 : -1))));
-document.querySelector('.controls').addEventListener('keydown', e => {
-  if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
-    selectSlide(current + (e.key === 'ArrowLeft' ? -1 : 1));
-    dots[current].focus();
+if (slides.length > 1) {
+  function selectSlide(index) {
+    current = (index + slides.length) % slides.length;
+    slides.forEach((slide,i) => {
+      slide.classList.toggle('current',i === current);
+      slide.inert = i !== current;
+      slide.setAttribute('aria-hidden',String(slide.inert));
+      dots[i].setAttribute('aria-pressed',String(i === current));
+    });
+    syncVideo();
   }
-});
-let start;
-const hero = document.querySelector('.hero');
-hero.addEventListener('touchstart', e => {start=e.touches[0]}, {passive:true});
-hero.addEventListener('touchend', e => {
-  if(!start) return;
-  const dx=e.changedTouches[0].clientX-start.clientX;
-  const dy=e.changedTouches[0].clientY-start.clientY;
-  if(Math.abs(dx)>55 && Math.abs(dx)>Math.abs(dy)*2) selectSlide(current+(dx<0 ? 1 : -1));
-  start=null;
-}, {passive:true});
-document.querySelectorAll('a[href="#home"]').forEach(link=>link.addEventListener('click',()=>selectSlide(0)));
+  dots.forEach((dot,i) => dot.addEventListener('click',()=>selectSlide(i)));
+  document.querySelectorAll('.controls .step').forEach((button,i) => button.addEventListener('click', ()=>selectSlide(current+(i ? 1 : -1))));
+  document.querySelector('.controls').addEventListener('keydown', e => {
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+      selectSlide(current + (e.key === 'ArrowLeft' ? -1 : 1));
+      dots[current].focus();
+    }
+  });
+  let start;
+  const hero = document.querySelector('.hero');
+  hero.addEventListener('touchstart', e => {start=e.touches[0]}, {passive:true});
+  hero.addEventListener('touchend', e => {
+    if(!start) return;
+    const dx=e.changedTouches[0].clientX-start.clientX;
+    const dy=e.changedTouches[0].clientY-start.clientY;
+    if(Math.abs(dx)>55 && Math.abs(dx)>Math.abs(dy)*2) selectSlide(current+(dx<0 ? 1 : -1));
+    start=null;
+  }, {passive:true});
+  document.querySelectorAll('a[href="#home"]').forEach(link=>link.addEventListener('click',()=>selectSlide(0)));
+}
 const dialog=document.querySelector('dialog[aria-labelledby="study-title"]');
 document.querySelectorAll('.topic').forEach(button => button.addEventListener('click', () => {
   dialog.querySelector('.study-img').src=button.querySelector('img').src;
