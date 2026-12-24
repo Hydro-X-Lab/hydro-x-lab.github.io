@@ -129,7 +129,7 @@ body:has(dialog[open]){overflow:hidden}
 .paper p{margin-top:10px}
 h3 a,footer a:not(.brand){color:var(--link)}
 h3 a:hover,footer a:hover{text-decoration:underline;text-underline-offset:3px}
-.news-list{margin:0;padding-left:1.2em;max-width:100ch;color:var(--text);font-size:1.1rem;line-height:1.65}
+.news-list{margin:0;padding:0;list-style-position:outside;color:var(--text);font-size:1.1rem;line-height:1.65}
 .news-list li+li{margin-top:14px}
 .news-list time{font-size:inherit;color:var(--ink);white-space:nowrap}
 #join .textlink{display:inline-block;margin-top:18px;font-size:1.1rem;overflow-wrap:anywhere}
