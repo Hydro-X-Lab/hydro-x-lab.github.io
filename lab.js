@@ -135,13 +135,15 @@ dialog.addEventListener('click',e=>{
 const gallery = [...document.querySelectorAll('.gallery a')];
 const viewer = document.getElementById('photo-viewer');
 const fullPhoto = viewer.querySelector('img');
+const photoCaption = viewer.querySelector('#viewer-caption');
 let photoIndex = 0;
 function showPhoto(index) {
   photoIndex = (index + gallery.length) % gallery.length;
   const link = gallery[photoIndex];
   fullPhoto.alt = link.querySelector('img').alt;
   fullPhoto.src = link.href;
-  viewer.querySelector('[aria-live]').textContent = (photoIndex + 1) + ' / ' + gallery.length;
+  photoCaption.textContent = link.closest('figure').querySelector('figcaption')?.textContent.trim() || '';
+  viewer.querySelector('.photo-tools span').textContent = (photoIndex + 1) + ' / ' + gallery.length;
 }
 gallery.forEach((link, index) => link.addEventListener('click', event => {
   if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;

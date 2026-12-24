@@ -9,8 +9,8 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" as="font" type="font/ttf" href="DMSans_700Bold.ttf" crossorigin>
 <link rel="preload" as="image" href="cover.webp">
-<link rel="stylesheet" href="style.css?v=album1">
-<script defer src="lab.js?v=cover1"></script>
+<link rel="stylesheet" href="style.css?v=album2">
+<script defer src="lab.js?v=album2"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -204,7 +204,8 @@
 </div>
 <dialog id="photo-viewer" aria-label="Photo viewer">
 <button type="button" class="close" aria-label="Close photo" autofocus><span class="plus" aria-hidden="true"></span></button>
-<img alt="">
+<img alt="" aria-describedby="viewer-caption">
+<div id="viewer-caption" aria-live="polite"></div>
 <div class="photo-tools">
 <button type="button" class="step" aria-label="Previous photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
 <span aria-live="polite"></span>
