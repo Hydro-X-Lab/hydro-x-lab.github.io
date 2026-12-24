@@ -126,7 +126,9 @@ body:has(dialog[open]){overflow:hidden}
 .paper p{margin-top:10px}
 h3 a,footer a:not(.brand){color:var(--link)}
 h3 a:hover,footer a:hover{text-decoration:underline;text-underline-offset:3px}
-.stories article+article{margin-top:30px;padding-top:30px;border-top:1px solid var(--rule)}
+.news-list{margin:0;padding-left:1.2em;max-width:735px;color:var(--text);font-size:1.1rem;line-height:1.65}
+.news-list li+li{margin-top:14px}
+.news-list time{font-size:inherit;color:var(--ink);white-space:nowrap}
 .stories h3{margin-top:10px}
 .stories p{margin-top:8px}
 #join .textlink{display:inline-block;margin-top:18px;font-size:1.1rem;overflow-wrap:anywhere}
@@ -183,7 +185,7 @@ footer .wrap{flex-wrap:wrap}
 .crop img{aspect-ratio:1.86}
 .line{align-items:center;font-size:1.38rem;margin:17px 0 8px}
 .plus{width:32px;height:32px}
-p{font-size:1.04rem}
+p,.news-list{font-size:1.04rem}
 .dept{display:none}
 .faculty{margin-top:23px;gap:24px}
 .student{gap:24px}
